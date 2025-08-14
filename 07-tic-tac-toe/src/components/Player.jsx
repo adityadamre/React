@@ -1,11 +1,15 @@
 import { useState } from "react";
 
-export default function Players({ initialName, symbol }) {
+export default function Player({ initialName, symbol, isActive, onChangeName }) {
     const [ playerName, setPlayerName ] = useState(initialName);
     const [ isEditing, setIsEditing ] = useState(false);
 
     function handleEditClick() {
         setIsEditing((editing) => !editing);    // BIG X --> as react schedule state updates
+
+        if(isEditing) {
+            onChangeName(symbol, playerName);
+        }
     }
 
     function handleChange(event) {
@@ -19,7 +23,7 @@ export default function Players({ initialName, symbol }) {
     }
 
     return (
-        <li>
+        <li className={isActive ? 'active' : undefined}>
             <span className="player">
                 {editablePlayerName}
                 <span className="player-symbol">{symbol}</span>
